@@ -1,0 +1,315 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    background-color: #f4f6f9;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.add-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.validation-message {
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.purchase-bill-page {
+    padding: 20px;
+}
+
+/* Header */
+
+.page-header {
+    background: linear-gradient(100deg, #1686d9, #2460a8);
+    color: white;
+    padding: 15px 22px;
+    border-radius: 6px 6px 0 0;
+}
+
+.header-title h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.header-title small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    opacity: 0.85;
+}
+
+/* Main layout */
+
+.page-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 12px;
+    background: white;
+    padding: 15px;
+    border: 1px solid #dce2e8;
+    border-top: none;
+    min-height: 550px;
+}
+
+.main-content {
+    min-width: 0;
+    padding: 0 8px;
+}
+
+/* Main navigation */
+
+.main-tabs {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    border-bottom: 1px solid #e5e9ed;
+    margin-bottom: 18px;
+}
+
+.tab {
+    display: inline-block;
+    padding: 10px 2px;
+    font-size: 13px;
+    color: #555;
+    cursor: pointer;
+    position: relative;
+}
+
+.tab.active {
+    color: #1675c1;
+    font-weight: 600;
+}
+
+.tab.active::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    background-color: #1686d9;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+}
+
+/* Sub navigation */
+
+.sub-tabs {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 22px;
+}
+
+.sub-tabs .tab {
+    font-size: 12px;
+    padding: 8px 2px;
+}
+
+/* Input fields */
+
+.item-input-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1.4fr repeat(5, minmax(75px, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.form-field label {
+    font-size: 11px;
+    color: #555;
+    margin-bottom: 7px;
+}
+
+.form-field input,
+.form-field select {
+    width: 100%;
+    height: 32px;
+    border: 1px solid #d5dce3;
+    border-radius: 3px;
+    padding: 5px 7px;
+    font-size: 12px;
+    background-color: white;
+    outline: none;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    border-color: #2787d0;
+    box-shadow: 0 0 3px rgba(39, 135, 208, 0.2);
+}
+
+.form-field input[readonly] {
+    background-color: #f4f6f8;
+    color: #555;
+}
+
+/* Calculation row */
+
+.calculation-row {
+    display: flex;
+    align-items: end;
+    gap: 15px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.calculation-row .form-field {
+    width: 130px;
+}
+
+.add-button {
+    height: 32px;
+    min-width: 65px;
+    padding: 0 16px;
+    background-color: #1686d9;
+    border: none;
+    border-radius: 3px;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.add-button:hover {
+    background-color: #116eb5;
+}
+
+/* Table */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+.purchase-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+.purchase-table th {
+    text-align: left;
+    padding: 12px 8px;
+    color: #2674ad;
+    font-weight: 600;
+    border-bottom: 1px solid #cbd5df;
+}
+
+.purchase-table td {
+    padding: 11px 8px;
+    border-bottom: 1px solid #e8edf1;
+    color: #444;
+}
+
+.purchase-table tbody tr:hover {
+    background-color: #f7faff;
+}
+
+.empty-message {
+    text-align: center;
+    color: #888 !important;
+    padding: 25px !important;
+}
+
+/* Summary panel */
+
+.summary-panel {
+    background-color: #fafbfc;
+    border: 1px solid #e0e5ea;
+    border-radius: 4px;
+    padding: 15px;
+    min-width: 0;
+}
+
+.summary-panel h3 {
+    font-size: 14px;
+    color: #286da5;
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #dfe5eb;
+}
+
+.summary-section {
+    margin-bottom: 20px;
+}
+
+.summary-section h4 {
+    font-size: 12px;
+    margin: 0 0 12px;
+    color: #444;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 11px;
+    margin-bottom: 12px;
+    color: #666;
+}
+
+.summary-row strong {
+    color: #333;
+    font-weight: 600;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+    .item-input-grid {
+        grid-template-columns: repeat(4, minmax(100px, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .page-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-panel {
+        width: 100%;
+    }
+
+    .item-input-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .calculation-row {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .purchase-bill-page {
+        padding: 8px;
+    }
+
+    .main-tabs {
+        gap: 15px;
+    }
+
+    .item-input-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calculation-row .form-field {
+        width: calc(50% - 10px);
+    }
+
+}

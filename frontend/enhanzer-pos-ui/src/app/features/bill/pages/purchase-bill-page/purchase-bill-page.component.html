@@ -1,0 +1,168 @@
+<div class="purchase-bill-page">
+
+    <header class="page-header">
+        <div class="header-title">
+            <h2>Purchase Bill</h2>
+            <small>Enter purchase bill details</small>
+        </div>
+    </header>
+
+    <div class="page-layout">
+        <main class="main-content">
+            <nav class="main-tabs">
+                <span class="tab">Header</span>
+                <span class="tab active">Details</span>
+                <span class="tab">Notes</span>
+                <span class="tab">Documents</span>
+            </nav>
+            <nav class="sub-tabs">
+                <span class="tab active">Items</span>
+                <span class="tab">Accounts</span>
+                <span class="tab">Taxes</span>
+            </nav>
+
+            <form [formGroup]="purchaseForm" (ngSubmit)="addItem()">
+                <div class="item-input-grid">
+
+                    <div class="form-field item-field">
+                        <label for="item">Item</label>
+                        <select id="item" formControlName="item">
+                            <option value="">Select item</option>
+
+                            @for (item of availableItems; track item) {
+                            <option [value]="item">
+                                {{ item }}
+                            </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-field batch-field">
+                        <label for="batch">Batch</label>
+                        <select id="batch" formControlName="batch">
+                            <option value="">Select batch</option>
+
+                            @for (location of locations; track location.id) {
+                            <option [value]="location.locationName">
+                                {{ location.locationName }}
+                            </option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="standardCost">Standard Cost</label>
+                        <input id="standardCost" type="number" formControlName="standardCost" min="0.01" step="any">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="standardPrice">Standard Price</label>
+                        <input id="standardPrice" type="number" formControlName="standardPrice" min="0.01" step="any">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="margin">Margin (%)</label>
+                        <input id="margin" type="number" formControlName="margin" readonly>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="qty">Qty</label>
+                        <input id="qty" type="number" formControlName="qty" min="1" step="1">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="freeQty">Free Qty</label>
+                        <input id="freeQty" type="number" formControlName="freeQty" min="0" step="1">
+                    </div>
+                </div>
+
+                <div class="calculation-row">
+
+                    <div class="form-field">
+                        <label for="discount">Discount (%)</label>
+                        <input id="discount" type="number" formControlName="discount" min="0" max="100" step="any">
+                    </div>
+
+                    <div class="form-field">
+                        <label>Total Cost</label>
+                        <input type="number" [value]="totalCost | number:'1.2-2'" readonly>
+                    </div>
+
+                    <div class="form-field">
+                        <label>Total Selling</label>
+                        <input type="number" [value]="totalSelling | number:'1.2-2'" readonly>
+                    </div>
+
+                    <button type="submit" class="add-button" [disabled]="purchaseForm.invalid">
+                        Add
+                    </button>
+
+                </div>
+            </form>
+
+            <div class="table-container">
+                <table class="purchase-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Batch</th>
+                            <th>Standard Cost</th>
+                            <th>Standard Price</th>
+                            <th>Margin</th>
+                            <th>Qty</th>
+                            <th>Free Qty</th>
+                            <th>Discount</th>
+                            <th>Total Cost</th>
+                            <th>Total Selling</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @for (item of purchaseItems; track $index) {
+                        <tr>
+                            <td>{{ item.item }}</td>
+                            <td>{{ item.batch }}</td>
+                            <td>{{ item.standardCost | number:'1.2-2' }}</td>
+                            <td>{{ item.standardPrice | number:'1.2-2' }}</td>
+                            <td>{{ item.margin | number:'1.2-2' }}%</td>
+                            <td>{{ item.qty }}</td>
+                            <td>{{ item.freeQty }}</td>
+                            <td>{{ item.discount }}%</td>
+                            <td>{{ item.totalCost | number:'1.2-2' }}</td>
+                            <td>{{ item.totalSelling | number:'1.2-2' }}</td>
+                        </tr>
+                        }
+
+                        @empty {
+                        <tr>
+                            <td colspan="10" class="empty-message">
+                                No items added yet.
+                            </td>
+                        </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- SUMMARY PANEL -->
+        <aside class="summary-panel">
+            <h3>Summary</h3>
+            <div class="summary-section">
+                <h4>Item Summary</h4>
+
+                <div class="summary-row">
+                    <span>Total Items</span>
+                    <strong>{{ totalItems }}</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Total Quantity</span>
+                    <strong>{{ totalQuantity }}</strong>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/Enhanzer.POS.API/Enhanzer.POS.API.csproj" />
+  <Project Path="src/Enhanzer.POS.Application/Enhanzer.POS.Application.csproj" />
+  <Project Path="src/Enhanzer.POS.Domain/Enhanzer.POS.Domain.csproj" />
+  <Project Path="src/Enhanzer.POS.Infrastructure/Enhanzer.POS.Infrastructure.csproj" />
+</Solution>

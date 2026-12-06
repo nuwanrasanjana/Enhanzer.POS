@@ -1,0 +1,48 @@
+<div class="login-page">
+
+    <section class="top-section"></section>
+
+    <section class="middle-section">
+        <div class="login-container">
+            <h2 class="login-heading">Hi</h2>
+
+            @if (errorMessage) {
+            <p class="error-message">{{ errorMessage }}</p>
+            }
+
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                <div class="input-group">
+                    <span class="input-icon">✉</span>
+                    <input type="email" formControlName="email" placeholder="Email*" autocomplete="username">
+                </div>
+
+                @if(loginForm.controls['email'].touched &&
+                loginForm.controls['email'].errors?.['required']) {
+                <p class="validation-message">Email is required</p>
+                }
+
+                @if(loginForm.controls['email'].touched &&
+                loginForm.controls['email'].errors?.['email']) {
+                <p class="validation-message">Enter a valid email</p>
+                }
+
+                <div class="input-group">
+                    <span class="input-icon">⚿</span>
+                    <input type="password" formControlName="password" placeholder="Password*"
+                        autocomplete="current-password">
+                </div>
+
+                @if(loginForm.controls['password'].touched &&
+                loginForm.controls['password'].errors?.['required']) {
+                <p class="validation-message">Password is required</p>
+                }
+
+                <button type="submit" class="login-button" [disabled]="loginForm.invalid || isSubmitting">
+                    {{ isSubmitting ? 'Logging in...' : 'LOGIN' }}
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section class="bottom-section"></section>
+</div>

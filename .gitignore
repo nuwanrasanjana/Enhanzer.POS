@@ -1,0 +1,51 @@
+
+# =====================================
+# .NET Backend
+# =====================================
+
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+
+# Visual Studio
+.vscode/
+*.sln.docstates
+
+# ASP.NET configuration containing local secrets
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+
+# =====================================
+# Angular Frontend
+# =====================================
+
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# =====================================
+# IDE
+# =====================================
+
+.idea/
+*.swp
+*.swo
+
+# =====================================
+# Operating System
+# =====================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
