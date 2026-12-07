@@ -2,6 +2,7 @@
 using Enhanzer.POS.Application.DTOs;
 using Enhanzer.POS.Application.Interfaces.Services;
 using Enhanzer.POS.Domain.Entities;
+using Microsoft.Extensions.Configuration;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
@@ -12,22 +13,23 @@ namespace Enhanzer.POS.Application.Services
     {
         private readonly HttpClient _httpClient;
         private readonly ILocationDetailService _locationDetailService;
-
-        private const string Endpoint =
-            "https://ez-staging-api.azurewebsites.net/api/External_Api/POS_Api/Invoke";
+        private readonly IConfiguration _configuration;
 
         public AuthService(
             HttpClient httpClient,
-            ILocationDetailService locationDetailService)
+            ILocationDetailService locationDetailService,
+            IConfiguration configuration)
         {
             _httpClient = httpClient;
             _locationDetailService = locationDetailService;
+            _configuration = configuration;
         }
 
         public async Task<LoginResponseDTO> LoginAsync(
             LoginRequestDto loginRequest)
         {
-            // Validate input
+            string? loginAPI = _configuration["ExternalApi:LoginEndpoint"];
+
             if (string.IsNullOrWhiteSpace(loginRequest.Username) ||
                 string.IsNullOrWhiteSpace(loginRequest.Password))
             {
@@ -61,7 +63,7 @@ namespace Enhanzer.POS.Application.Services
 
             using var request = new HttpRequestMessage(
                 HttpMethod.Post,
-                Endpoint
+                loginAPI
             );
 
             request.Content = new StringContent(
